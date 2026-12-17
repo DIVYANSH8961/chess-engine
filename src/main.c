@@ -1,9 +1,15 @@
 #include <stdio.h>
 #include "types.h"
+#include "board.h"
 
 int main(void) {
-    printf("Chess Engine initialized.\n");
-    printf("sizeof(Position): %zu bytes | sizeof(Move): %zu bytes\n",
-           sizeof(Position), sizeof(Move));
+    Position position;
+
+    if (!load_fen(&position, START_FEN)) {
+        printf("Error: Invalid FEN string.\n");
+        return 1;
+    }
+
+    print_board(&position);
     return 0;
 }
